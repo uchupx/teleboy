@@ -1,0 +1,27 @@
+services:
+  teleboy:
+    build: .
+    container_name: teleboy-bot
+#    environment:
+#      - BUN_ENV=production
+    volumes:
+      - ./logs:/app/logs
+      - ${ENV_FILE}:/app/.env:z
+    networks:
+      - teleboy-network
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+
+networks:
+  teleboy-network:
+    driver: bridge
+
+volumes:
+  logs:
+    driver: local
